@@ -1,0 +1,110 @@
+:root {
+  --font-display: "Sora", "Segoe UI", sans-serif;
+  --font-body: "Manrope", "Segoe UI", sans-serif;
+  --color-bg: #f8f4ff;
+  --color-bg-soft: #f0ebfb;
+  --color-panel: #ffffff;
+  --color-text: #2d3156;
+  --color-muted: #8e93b2;
+  --color-accent: #ff9f43;
+  --color-accent-strong: #6c63ff;
+  --color-border: rgba(92, 96, 145, 0.1);
+  --color-surface: rgba(255, 255, 255, 0.78);
+  --color-surface-2: #faf7ff;
+  --color-shadow: rgba(117, 96, 173, 0.1);
+  --color-info-bg: #eef4ff;
+  --color-info-text: #3058d3;
+  --color-error-bg: #fff0f3;
+  --color-error-text: #b4475d;
+  --color-success-bg: #f0edff;
+  --color-success-text: #5b55e8;
+  --color-warning-bg: #fff1ea;
+  --color-warning-text: #de7a40;
+}
+
+:root[data-theme="dark"] {
+  --color-bg: #141726;
+  --color-bg-soft: #1b2034;
+  --color-panel: #1d2235;
+  --color-text: #f2f5ff;
+  --color-muted: #9aa4c5;
+  --color-accent: #ff9b54;
+  --color-accent-strong: #7b72ff;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-surface: rgba(32, 39, 60, 0.9);
+  --color-surface-2: #252c44;
+  --color-shadow: rgba(0, 0, 0, 0.32);
+  --color-info-bg: #1f2a45;
+  --color-info-text: #9ac0ff;
+  --color-error-bg: #402532;
+  --color-error-text: #ffb7c6;
+  --color-success-bg: #2a2847;
+  --color-success-text: #c5bfff;
+  --color-warning-bg: #3a2a24;
+  --color-warning-text: #ffbf92;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background:
+    radial-gradient(circle at 15% 12%, rgba(255, 159, 67, 0.14), transparent 18%),
+    radial-gradient(circle at 62% 18%, rgba(108, 99, 255, 0.14), transparent 22%),
+    linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-soft) 100%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: auto;
+  pointer-events: none;
+  z-index: -1;
+  border-radius: 999px;
+  filter: blur(40px);
+}
+
+body::before {
+  top: 8%;
+  left: 5%;
+  width: 240px;
+  height: 240px;
+  background: color-mix(in srgb, var(--color-accent) 30%, transparent);
+}
+
+body::after {
+  right: 8%;
+  bottom: 6%;
+  width: 280px;
+  height: 280px;
+  background: color-mix(in srgb, var(--color-accent-strong) 30%, transparent);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
